@@ -1,0 +1,6 @@
+{
+  "name": "Quản Lý Nhân Sự Bộ Phận",
+  "description": "Ứng dụng quản lý nhân viên, nghỉ phép và báo cáo tổng hợp dành cho bộ phận kỹ thuật.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

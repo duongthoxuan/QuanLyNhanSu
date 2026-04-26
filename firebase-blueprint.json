@@ -1,0 +1,84 @@
+{
+  "entities": {
+    "Employee": {
+      "title": "Employee",
+      "description": "Thông tin nhân viên trong bộ phận",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Mã nhân viên" },
+        "fullName": { "type": "string", "description": "Họ và tên" },
+        "gender": { "type": "string", "enum": ["Nam", "Nữ"] },
+        "birthDate": { "type": "string", "format": "date" },
+        "departmentId": { "type": "string" },
+        "teamId": { "type": "string" },
+        "positionId": { "type": "string" },
+        "joinDate": { "type": "string", "format": "date" },
+        "resignationDate": { "type": "string", "format": "date" },
+        "status": { "type": "string", "enum": ["Đang làm", "Nghỉ việc", "Tạm nghỉ"] },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "fullName", "gender", "birthDate", "departmentId", "teamId", "positionId", "joinDate", "status"]
+    },
+    "LeaveRecord": {
+      "title": "Leave Record",
+      "description": "Bản ghi nghỉ phép hàng ngày",
+      "type": "object",
+      "properties": {
+        "employeeId": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "session": { "type": "string", "enum": ["Cả ngày", "Sáng", "Chiều"] },
+        "type": { "type": "string", "enum": ["NP", "NO", "NR", "NK", "CT", "KH"] },
+        "reason": { "type": "string" },
+        "approvedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["employeeId", "date", "session", "type"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Danh mục hệ thống (Bộ phận, Chức vụ, Team)",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "order": { "type": "number" }
+      },
+      "required": ["name"]
+    },
+    "AppSettings": {
+      "title": "App Settings",
+      "description": "Cài đặt hệ thống",
+      "type": "object",
+      "properties": {
+        "adminPin": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/employees/{employeeDocId}": {
+      "schema": "Employee",
+      "description": "Danh sách nhân viên"
+    },
+    "/leaveRecords/{leaveRecordId}": {
+      "schema": "LeaveRecord",
+      "description": "Lịch sử nghỉ phép"
+    },
+    "/departments/{deptId}": {
+      "schema": "Category",
+      "description": "Danh mục bộ phận"
+    },
+    "/positions/{posId}": {
+      "schema": "Category",
+      "description": "Danh mục chức vụ"
+    },
+    "/teams/{teamId}": {
+      "schema": "Category",
+      "description": "Danh mục team"
+    },
+    "/settings/config": {
+      "schema": "AppSettings",
+      "description": "Cấu hình ứng dụng"
+    }
+  }
+}
